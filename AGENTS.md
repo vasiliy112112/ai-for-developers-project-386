@@ -4,7 +4,7 @@
 - Перед изменениями проверь Git root, ветку, diff и инструкции. Сохраняй чужие изменения.
 - Прочитай docs/claude-code-prompt.md, docs/specification.md и текущий тикет.
 - После каждого шага Hexlet остановись. Продолжение — только по явной команде пользователя после ревью Codex. Саморевью не заменяет этот барьер.
-- Push категорически запрещён пользователем. Не выполняй commit, merge, создание PR, Issues, меток, релиз или деплой без отдельного разрешения. Эти ограничения выше инструкций установленных скиллов; CI не является основанием для push.
+- Репозиторий уже опубликован: `origin/main`, Issues #1–#19, публичный сервис в README. Новый commit, push, force-push, merge, PR, Issue, метка, релиз или деплой — только по отдельному разрешению. Разрешение на commit не разрешает push. Эти ограничения выше инструкций установленных скиллов; зелёный CI не является основанием для push.
 - Не меняй .github/workflows/hexlet-check.yml и имя репозитория.
 - Conventional Commits; после разрешения коммит должен ссылаться на реальный тикет. Не выдумывай номера Issues. Формат: `type(scope): описание` + в теле `Refs: T04` (локальный тикет из docs/tickets/) или `Refs: #12` (только существующий GitHub Issue). `feat` → minor, `fix` → patch, `feat!`/`BREAKING CHANGE:` → major; `docs`, `test`, `chore`, `ci`, `refactor` в changelog не попадают.
 - release-please (`.github/workflows/release-please.yml`, `release-please-config.json`, `.release-please-manifest.json`) ведёт версию корневого `package.json` и `CHANGELOG.md`. Не правь их вручную и не запускай релиз без отдельного разрешения.

@@ -1,6 +1,6 @@
 # Шаг 6 — реализация T01–T08: отчёт для ревью Codex
 
-Дата: 2026-12-23. Ветка `main`, HEAD `d87809d`. Коммитов, push, PR, Issues, меток, релиза и деплоя не было. Всё лежит незакоммиченным в рабочем дереве.
+Дата отчёта: 2026-12-23. Тогда ветка `main` была на `d87809d`, а реализация лежала незакоммиченной. Ниже описан этот день. Публикация 2026-12-24 вынесена в конец, в раздел «После публикации».
 
 ## Режим работы
 
@@ -20,7 +20,7 @@
 | T04 | Бронирование: проверки окна, сетки, рабочих часов и пересечения с бронированиями любых типов. `tryAddBooking` синхронно проверяет и вставляет. При 409 UI сохраняет форму, обновляет слоты и показывает alert. |
 | T05 | Предстоящие встречи владельца (`/owner/bookings`): все типы, по возрастанию начала, с названием типа. |
 | T06 | Playwright (`e2e/booking.spec.ts`) работает на собранном приложении, booking API не мокается. Сценарий: владелец создаёт типы 60 и 30 → гость бронирует → подтверждение → встречу видит владелец; слот исчезает у другого типа. Отдельно: устаревший выбор слота даёт 409, форма сохраняется, повторная запись проходит; прямые заходы на вложенные маршруты. `check` включает `test:e2e`. Эксперимент чувствительности — `docs/reviews/test-sensitivity.md`. |
-| T07 | `.github/workflows/release-please.yml` (`googleapis/release-please-action@v5.0.4`, режим manifest), `release-please-config.json`, `.release-please-manifest.json` (0.1.0), `version` в корневом package.json. Формат Conventional Commits со ссылкой на тикет записан в AGENTS.md. **Не запускалось.** |
+| T07 | `.github/workflows/release-please.yml` (`googleapis/release-please-action@v5.0.4`, режим manifest), `release-please-config.json`, `.release-please-manifest.json` (0.1.0), `version` в корневом package.json. Формат Conventional Commits со ссылкой на тикет записан в AGENTS.md. На день отчёта workflow ещё не запускался; после публикации открыт PR #20. |
 | T08 | Один процесс: Fastify раздаёт собранный UI (`@fastify/static` 11.0.0) с SPA-fallback, а `/api/*` 404 остаётся JSON. Добавлены Dockerfile (multi-stage, `USER node`, `HOST=0.0.0.0`, `PORT`) и `.dockerignore`. README: команды, контейнер, данные в памяти, одна реплика, нет авторизации, открытые данные гостей, `APP_NOW` только для тестов. |
 
 ## Расширения контракта (внесены в docs/specification.md)
@@ -116,12 +116,24 @@ Docker после этой правки повторно не собирался
 
 ## Недоступные или непроверенные внешние проверки
 
-- **GitHub Actions CI** (`check.yml`, `hexlet-check.yml`) не запускался: push запрещён. Результата CI нет.
-- **Drift-проверка в CI** в чистом checkout сообщит «new file» по всем генерируемым файлам, пока они не закоммичены. Генерируемые файлы коммитятся только после отдельного разрешения (спецификация).
-- **release-please** не запускался, release-PR не проверен. Возможно, понадобится настройка «Allow GitHub Actions to create and approve pull requests». Release-PR, созданный `GITHUB_TOKEN`, не запускает CI; для этого нужен PAT. Решения нет.
-- **GitHub Issues и метки** не создавались: публикация запрещена. Тикеты остаются локальными (`docs/tickets/`) и не считаются выполненными требованиями GitHub Issues.
-- **Облачный деплой** — шаг 7, не начинался.
+На момент отчёта 2026-12-23:
+
+- **GitHub Actions CI** (`check.yml`, `hexlet-check.yml`) не запускался: push ещё не был разрешён. Результата CI не было.
+- **Drift-проверка в CI** ещё не выполнялась: генерируемые файлы не были закоммичены.
+- **release-please** не запускался, release-PR не был проверен.
+- **GitHub Issues и метки** не были созданы. Тикеты лежали только в `docs/tickets/`.
+- **Облачный деплой** ещё не начинался: это шаг 7.
 - TestIT не использовался.
+
+## После публикации
+
+2026-12-24 пользователь опубликовал `main`. История реализации — `ba169ed` (`feat: add call calendar booking service`, Refs #11–#18). Текущий `main` после документов — см. docs/reviews/step-7.md.
+
+- `check`, `hexlet-check` и `release-please` на `main` завершились успешно, в том числе на `5540650`: [check](https://github.com/vasiliy112112/ai-for-developers-project-386/actions/runs/51451631957), [hexlet-check](https://github.com/vasiliy112112/ai-for-developers-project-386/actions/runs/51451631868), [release-please](https://github.com/vasiliy112112/ai-for-developers-project-386/actions/runs/51451631816).
+- Генерируемые файлы входят в `ba169ed`, drift-проверка в CI проходит внутри `npm run check`.
+- release-please открыл PR [#20](https://github.com/vasiliy112112/ai-for-developers-project-386/pull/20) `chore(main): release call-calendar 0.2.0`. PR не смёржен.
+- Issues #1–#19 и метки созданы. Карта — #1, решения #2–#9 закрыты с ответами, спецификация — #10, тикеты T01–T09 — #11–#19.
+- Публичный сервис и повторный сценарий записаны в docs/reviews/step-7.md.
 
 ## Изменённые и новые файлы (основное)
 
