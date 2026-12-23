@@ -1,6 +1,6 @@
 # Карта решений: бронирование
 
-Локальная карта /wayfinder (`wayfinder:map` в GitHub не создавалась). Тикеты-решения лежат в docs/decisions/, правила — в docs/agents/issue-tracker.md, раздел «Wayfinding operations».
+Карта /wayfinder опубликована в GitHub Issue #1 (`wayfinder:map`). Тикеты-решения: docs/decisions/ и Issues #2–#9, правила — в docs/agents/issue-tracker.md, раздел «Wayfinding operations».
 
 ## Destination
 
@@ -11,7 +11,7 @@
 - Один контекст «Запись на звонок»: GLOSSARY.md, docs/adr/0001-proposed-implementation.md.
 - Тикеты-решения типа grilling решает только пользователь: вызвать скиллы grilling и domain-modeling, задать вопрос, ждать ответа. Агент не отвечает за пользователя.
 - Предложения Codex в ADR 0001 и в тикетах-решениях — это рекомендации, а не ответы пользователя.
-- Публикация в GitHub запрещена; Issues, метки и комментарии не создаются.
+- Карта, решения, спецификация и тикеты опубликованы в GitHub Issues #1–#19. Решения #2–#9 закрыты с записанными ответами.
 
 ## Decisions so far
 

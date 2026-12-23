@@ -10,4 +10,4 @@
 | `ready-for-human` | `ready-for-human` | Нужна реализация человеком |
 | `wontfix` | `wontfix` | Делать не будем |
 
-Это локальная конфигурация, метки в GitHub не создавались. wayfinder:map и wayfinder:research/prototype/grilling/task применяются только после разрешения публикации.
+Метки созданы в GitHub. Дополнительно используются `wayfinder:map`, `wayfinder:grilling`, `specification` и `ticket`.

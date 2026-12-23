@@ -47,11 +47,11 @@ npm workspaces, один `package-lock.json`:
 
 ### Issue tracker
 
-Целевой трекер курса — GitHub Issues; публикация запрещена пользователем, сейчас работаем в локальном markdown (docs/specification.md, docs/tickets/, docs/decision-map.md). См. `docs/agents/issue-tracker.md`.
+Целевой трекер курса — GitHub Issues: карта #1, решения #2–#9, спецификация #10, тикеты T01–T09 = #11–#19. Локальные копии: docs/specification.md, docs/tickets/, docs/decision-map.md. См. `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 
-Стандартные needs-triage, needs-info, ready-for-agent, ready-for-human, wontfix; в GitHub не созданы. См. `docs/agents/triage-labels.md`.
+Стандартные needs-triage, needs-info, ready-for-agent, ready-for-human, wontfix созданы в GitHub. См. `docs/agents/triage-labels.md`.
 
 ### Domain docs
 
